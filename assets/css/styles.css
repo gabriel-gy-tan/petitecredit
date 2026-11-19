@@ -1540,16 +1540,6 @@ p {
   color: var(--teal-800);
 }
 
-.chapter--lead .prose > p:first-of-type::first-letter {
-  float: left;
-  margin: 0.06em 0.12em 0 0;
-  font-family: var(--font-display);
-  font-size: 3.6em;
-  font-weight: 600;
-  line-height: 0.78;
-  color: var(--green-700);
-}
-
 /* Feature boxes (stats, comparisons, letters) */
 .feature {
   position: relative;
