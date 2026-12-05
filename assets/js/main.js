@@ -119,9 +119,14 @@
     }
   }
 
-  /* ---------------- Lightbox for galleries ---------------- */
+  /* ---------------- Lightbox for galleries ----------------
+     Links are grouped by their closest [data-gallery] (or list), so the
+     arrows / arrow keys step through related documents in order. */
   var galleryLinks = document.querySelectorAll("[data-lightbox]");
   if (galleryLinks.length) {
+    var arrow = function (d) {
+      return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+    };
     var box = document.createElement("div");
     box.className = "lightbox";
     box.setAttribute("role", "dialog");
@@ -129,17 +134,49 @@
     box.setAttribute("aria-label", "Enlarged image");
     box.innerHTML =
       '<button type="button" class="lightbox-close" aria-label="Close image">&times;</button>' +
-      '<img alt="">';
+      '<button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous image">' + arrow("M15 6l-6 6 6 6") + "</button>" +
+      '<figure><img alt=""><figcaption class="lightbox-caption"></figcaption></figure>' +
+      '<button type="button" class="lightbox-nav lightbox-next" aria-label="Next image">' + arrow("M9 6l6 6-6 6") + "</button>";
     document.body.appendChild(box);
 
     var boxImg = box.querySelector("img");
+    var boxCap = box.querySelector(".lightbox-caption");
     var closeBtn = box.querySelector(".lightbox-close");
+    var prevBtn = box.querySelector(".lightbox-prev");
+    var nextBtn = box.querySelector(".lightbox-next");
     var lastFocus = null;
+    var group = [];
+    var index = 0;
 
-    var openBox = function (src, alt) {
+    var captionFor = function (link) {
+      if (link.dataset.caption) return link.dataset.caption;
+      var cap = link.querySelector(".cap");
+      if (cap) return cap.textContent;
+      var img = link.querySelector("img");
+      return img ? img.alt : "";
+    };
+
+    var show = function (i) {
+      index = (i + group.length) % group.length;
+      var link = group[index];
+      var img = link.querySelector("img");
+      boxImg.src = link.getAttribute("href");
+      boxImg.alt = img ? img.alt : "";
+      boxCap.textContent = captionFor(link);
+      if (group.length > 1) {
+        var count = document.createElement("span");
+        count.className = "lightbox-count";
+        count.textContent = (index + 1) + " / " + group.length;
+        boxCap.appendChild(count);
+      }
+      prevBtn.hidden = nextBtn.hidden = group.length < 2;
+    };
+
+    var openBox = function (link) {
+      var scope = link.closest("[data-gallery]") || link.closest("ul, ol") || document;
+      group = Array.prototype.slice.call(scope.querySelectorAll("[data-lightbox]"));
       lastFocus = document.activeElement;
-      boxImg.src = src;
-      boxImg.alt = alt || "";
+      show(group.indexOf(link));
       box.classList.add("is-open");
       document.body.style.overflow = "hidden";
       closeBtn.focus();
@@ -155,18 +192,87 @@
     galleryLinks.forEach(function (link) {
       link.addEventListener("click", function (e) {
         e.preventDefault();
-        var img = link.querySelector("img");
-        openBox(link.getAttribute("href"), img ? img.alt : "");
+        openBox(link);
       });
     });
 
     closeBtn.addEventListener("click", closeBox);
+    prevBtn.addEventListener("click", function () { show(index - 1); });
+    nextBtn.addEventListener("click", function () { show(index + 1); });
     box.addEventListener("click", function (e) {
-      if (e.target === box) closeBox();
+      if (e.target === box || e.target.tagName === "FIGURE") closeBox();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && box.classList.contains("is-open")) closeBox();
+      if (!box.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeBox();
+      else if (e.key === "ArrowLeft" && group.length > 1) show(index - 1);
+      else if (e.key === "ArrowRight" && group.length > 1) show(index + 1);
+      else if (e.key === "Tab") {
+        // keep focus inside the dialog
+        var focusables = [closeBtn, prevBtn, nextBtn].filter(function (b) { return !b.hidden; });
+        var at = focusables.indexOf(document.activeElement);
+        e.preventDefault();
+        focusables[(at + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length].focus();
+      }
     });
+  }
+
+  /* ---------------- Journey timeline ----------------
+     Fills the spine as you scroll, lights up passed years, and keeps the
+     sticky year bar in sync with the entry in view. */
+  var journey = document.querySelector("[data-journey]");
+  if (journey) {
+    var items = Array.prototype.slice.call(journey.querySelectorAll(".journey-item"));
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-journey-nav] a"));
+    var navBar = document.querySelector("[data-journey-nav]");
+    var ticking = false;
+    var current = null;
+
+    var update = function () {
+      ticking = false;
+      var rect = journey.getBoundingClientRect();
+      var focusLine = window.innerHeight * 0.55;
+      var progress = Math.min(Math.max((focusLine - rect.top) / rect.height, 0), 1);
+      journey.style.setProperty("--tl-progress", progress.toFixed(4));
+
+      var active = null;
+      items.forEach(function (item) {
+        var dot = item.querySelector(".journey-dot").getBoundingClientRect();
+        var passed = dot.top < focusLine;
+        item.classList.toggle("is-passed", passed);
+        if (passed) active = item;
+      });
+      if (!active) active = items[0];
+
+      if (active !== current) {
+        current = active;
+        navLinks.forEach(function (a) {
+          var on = a.getAttribute("href") === "#" + active.id;
+          a.setAttribute("aria-current", on ? "true" : "false");
+          if (on && navBar) {
+            // keep the active chip visible inside the scrollable bar
+            var left = a.offsetLeft - navBar.clientWidth / 2 + a.clientWidth / 2;
+            navBar.scrollTo({ left: left, behavior: prefersReduced ? "auto" : "smooth" });
+          }
+        });
+      }
+    };
+
+    var requestUpdate = function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("load", requestUpdate);
+    // lazy-loaded letters change the timeline's height after scrolling stops
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(requestUpdate).observe(journey);
+    }
   }
 
   /* ---------------- Contact form ---------------- */
@@ -239,6 +345,103 @@
       }
       window.location.href = mailto;
       form.reset();
+    });
+  }
+
+  /* ---------------- Horizontal story strip ----------------
+     Prev / next buttons scroll one card at a time and disable at the ends. */
+  document.querySelectorAll("[data-strip]").forEach(function (strip) {
+    var wrap = strip.closest("[data-strip-wrap]") || document;
+    var prev = wrap.querySelector("[data-strip-prev]");
+    var next = wrap.querySelector("[data-strip-next]");
+    if (!prev || !next) return;
+
+    var step = function () {
+      var item = strip.querySelector("li");
+      var gap = parseFloat(getComputedStyle(strip).columnGap) || 0;
+      return item ? item.getBoundingClientRect().width + gap : strip.clientWidth * 0.8;
+    };
+    var sync = function () {
+      var max = strip.scrollWidth - strip.clientWidth - 2;
+      prev.disabled = strip.scrollLeft <= 2;
+      next.disabled = strip.scrollLeft >= max;
+    };
+    var behavior = prefersReduced ? "auto" : "smooth";
+    prev.addEventListener("click", function () { strip.scrollBy({ left: -step(), behavior: behavior }); });
+    next.addEventListener("click", function () { strip.scrollBy({ left: step(), behavior: behavior }); });
+    strip.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+  });
+
+  /* ---------------- FAQ: expand / collapse all ---------------- */
+  var faqToggle = document.querySelector("[data-faq-toggle]");
+  var faqList = document.querySelector("[data-faq]");
+  if (faqToggle && faqList) {
+    var faqItems = Array.prototype.slice.call(faqList.querySelectorAll("details"));
+    var syncFaq = function () {
+      var allOpen = faqItems.every(function (d) { return d.open; });
+      faqToggle.textContent = allOpen ? "Collapse all" : "Expand all";
+      faqToggle.setAttribute("aria-expanded", String(allOpen));
+    };
+    faqToggle.addEventListener("click", function () {
+      var open = !faqItems.every(function (d) { return d.open; });
+      faqItems.forEach(function (d) { d.open = open; });
+      syncFaq();
+    });
+    faqItems.forEach(function (d) { d.addEventListener("toggle", syncFaq); });
+    syncFaq();
+  }
+
+  /* ---------------- Where we've helped: map pins, cards and filters ---------------- */
+  var mapEl = document.querySelector("[data-map]");
+  if (mapEl) {
+    var pins = Array.prototype.slice.call(mapEl.querySelectorAll(".map-pin"));
+    var placeCards = Array.prototype.slice.call(document.querySelectorAll("[data-places] .place-card"));
+    var filterBtns = Array.prototype.slice.call(document.querySelectorAll("[data-map-filters] button"));
+
+    // on phones the map scrolls sideways: start centred on Southeast Asia, where most pins are
+    var centreMap = function () {
+      if (mapEl.scrollWidth > mapEl.clientWidth) {
+        mapEl.scrollLeft = mapEl.scrollWidth * 0.78 - mapEl.clientWidth / 2;
+      }
+    };
+    centreMap();
+
+    var setActive = function (id) {
+      pins.forEach(function (p) { p.classList.toggle("is-active", p.dataset.place === id); });
+      placeCards.forEach(function (c) { c.classList.toggle("is-active", c.dataset.place === id); });
+    };
+
+    pins.forEach(function (pin) {
+      pin.addEventListener("click", function () {
+        var card = document.getElementById("place-" + pin.dataset.place);
+        setActive(pin.dataset.place);
+        if (card) {
+          card.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "nearest" });
+          card.focus({ preventScroll: true });
+        }
+      });
+      pin.addEventListener("mouseenter", function () { setActive(pin.dataset.place); });
+    });
+
+    placeCards.forEach(function (card) {
+      card.addEventListener("mouseenter", function () { setActive(card.dataset.place); });
+    });
+
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var f = btn.dataset.filter;
+        filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+        var match = function (el) { return f === "all" || el.dataset.types.split(" ").indexOf(f) > -1; };
+        pins.forEach(function (p) {
+          var on = match(p);
+          p.classList.toggle("is-dimmed", !on);
+          p.tabIndex = on ? 0 : -1;
+        });
+        placeCards.forEach(function (c) { c.hidden = !match(c); });
+        setActive(null);
+      });
     });
   }
 
