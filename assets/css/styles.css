@@ -4143,24 +4143,25 @@ p {
   border-radius: var(--radius-2xl);
   overflow: hidden;
   isolation: isolate;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .vp-panel--vision {
   color: var(--white);
   background:
-    radial-gradient(70% 70% at 100% 0%, rgba(34, 224, 196, 0.45), transparent 60%),
-    radial-gradient(60% 60% at 0% 100%, rgba(46, 178, 255, 0.35), transparent 60%),
-    linear-gradient(150deg, var(--teal-800) 0%, var(--teal-700) 55%, #0d8f7c 100%);
+    radial-gradient(70% 70% at 100% 0%, rgba(34, 224, 196, 0.16), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(46, 178, 255, 0.12), transparent 60%),
+    linear-gradient(150deg, #134a52 0%, #1a5d66 60%, #22706f 100%);
 }
 
 .vp-panel--purpose {
   --vp-stroke: #8a3f00;
   color: #3b2000;
   background:
-    radial-gradient(70% 70% at 100% 0%, rgba(255, 138, 107, 0.55), transparent 60%),
-    radial-gradient(60% 60% at 0% 100%, rgba(255, 212, 94, 0.7), transparent 60%),
-    linear-gradient(150deg, #ffe7b0 0%, #ffc867 55%, #ffad7a 100%);
+    radial-gradient(70% 70% at 100% 0%, rgba(255, 138, 107, 0.16), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(255, 212, 94, 0.22), transparent 60%),
+    linear-gradient(150deg, #fff8ec 0%, #ffefd6 60%, #ffe8dc 100%);
+  border: 1px solid #f6dcbc;
 }
 
 .vp-label {
@@ -4182,8 +4183,8 @@ p {
 }
 
 .vp-panel--purpose .vp-label {
-  background: rgba(255, 255, 255, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: var(--white);
+  border: 1px solid #f6dcbc;
   color: #8a3f00;
 }
 
@@ -4201,7 +4202,7 @@ p {
 }
 
 .vp-panel--vision .vp-statement em {
-  color: var(--sun-400);
+  color: #ffd98a;
 }
 
 .vp-panel--purpose .vp-statement em {
@@ -4230,7 +4231,8 @@ p {
   gap: 10px;
   padding: 10px 14px;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #f6e2c8;
   font-weight: 700;
   font-size: var(--text-sm);
 }
@@ -4242,8 +4244,8 @@ p {
 
 .vp-uses--light li {
   justify-content: center;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   color: var(--white);
 }
 
@@ -4265,7 +4267,7 @@ p {
   letter-spacing: -0.04em;
   color: transparent;
   -webkit-text-stroke: 2px var(--vp-stroke, #fff);
-  opacity: 0.16;
+  opacity: 0.12;
   pointer-events: none;
   user-select: none;
 }
