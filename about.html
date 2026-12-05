@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add('js');</script>
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261205o">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261205t">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,70 +64,104 @@
       </div>
     </section>
 
-    <!-- Vision & purpose -->
-    <section class="section band-white">
+    <!-- Vision & purpose: bold statement panels -->
+    <section class="section band-white" id="vision">
       <div class="container">
-        <div class="card-grid card-grid--2">
-          <article class="role-card" data-reveal>
-            <span class="role-num" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+        <div class="vp-grid">
+          <article class="vp-panel vp-panel--vision" data-reveal>
+            <span class="vp-label">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              Our vision
             </span>
-            <h3>Our Vision</h3>
-            <p>Lend a hand to entrepreneurs, or individuals who want to improve their lives through business and education. Lift someone — or anyone — out of poverty.</p>
+            <h2 class="vp-statement">Lift someone, <em>anyone</em>, out of poverty.</h2>
+            <p>We lend a hand to entrepreneurs and to anyone who wants to improve their life through business or education.</p>
+            <ul class="vp-uses vp-uses--light" aria-label="Who we serve"><li>Entrepreneurs</li><li>Students</li><li>Families in need</li><li>Anyone, anywhere</li></ul>
+            <span class="vp-watermark" aria-hidden="true">Vision</span>
           </article>
-          <article class="role-card" data-reveal style="--reveal-delay:100ms">
-            <span class="role-num" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <article class="vp-panel vp-panel--purpose" data-reveal style="--reveal-delay:100ms">
+            <span class="vp-label">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+              Our purpose
             </span>
-            <h3>Our Purpose</h3>
-            <p>Provide interest-free loans. Help a person start a business, contribute to someone's education, and meet emergency health or critical home capital needs. Petite Credit is an avenue to help and connect those on the fringes of society.</p>
+            <h2 class="vp-statement">Interest-free loans for the moments that <em>matter</em>.</h2>
+            <p>Petite Credit connects people on the fringes of society with the help they need, through small loans for:</p>
+            <ul class="vp-uses">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l1-5h16l1 5M4 9v11h16V9M9 20v-6h6v6"/></svg>Starting a business</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>An education</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>Health emergencies</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>Critical home needs</li>
+            </ul>
+            <span class="vp-watermark" aria-hidden="true">Purpose</span>
           </article>
         </div>
+        <p class="vp-mantra" data-reveal>One person at a time.</p>
       </div>
     </section>
 
-    <!-- Guiding principles -->
-    <section class="section band-sky">
+    <!-- Guiding principles: promises + how we work -->
+    <section class="section band-sky" id="principles">
       <div class="container">
-        <div class="section-head" data-reveal>
+        <div class="section-head section-head--center" data-reveal>
           <span class="eyebrow">What guides us</span>
           <h2 class="section-title">Our guiding principles</h2>
-          <p class="section-lede">Eight simple commitments shape every loan we make.</p>
+          <p class="section-lede">Eight commitments behind every loan we make. Four are promises about money. Four are about how we treat people.</p>
         </div>
-        <ul class="principle-grid">
-          <li class="principle" data-reveal>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            Loans are interest-free.
+
+        <h3 class="gp-subhead" data-reveal>Our promises</h3>
+        <ul class="promise-grid">
+          <li class="promise" data-reveal>
+            <span class="promise-figure">0%</span>
+            <strong>Interest, always</strong>
+            <span>Every loan is interest-free. You repay exactly what you borrow.</span>
           </li>
-          <li class="principle" data-reveal>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            There is no profit motive with Petite Credit.
+          <li class="promise" data-reveal style="--reveal-delay:80ms">
+            <span class="promise-figure">$0</span>
+            <strong>Fees or costs</strong>
+            <span>No application fee and no other cost. Loans are zero-cost to borrowers.</span>
           </li>
-          <li class="principle" data-reveal>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            The maximum loan amount is US$500.
+          <li class="promise" data-reveal style="--reveal-delay:160ms">
+            <span class="promise-figure">$500</span>
+            <strong>Maximum loan (US$)</strong>
+            <span>Small by design, so repaid money can reach the next person sooner.</span>
           </li>
-          <li class="principle" data-reveal>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            Zero-cost loans to borrowers — no application fee or any other cost.
-          </li>
-          <li class="principle" data-reveal>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            All are welcome, regardless of race, colour, or religion.
-          </li>
-          <li class="principle" data-reveal>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            A simple, seamless process: a one-page application and agreement covering the amount, purpose, repayment plan, and guarantor.
-          </li>
-          <li class="principle" data-reveal>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            Borrowers provide a motivation letter or business proposal.
-          </li>
-          <li class="principle" data-reveal>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            We get to know borrowers over a one-to-one Zoom interview.
+          <li class="promise" data-reveal style="--reveal-delay:240ms">
+            <span class="promise-figure">No</span>
+            <strong>Profit motive</strong>
+            <span>Petite Credit doesn't make money from lending. Ever.</span>
           </li>
         </ul>
+
+        <h3 class="gp-subhead" data-reveal>How we work</h3>
+        <ol class="way-grid">
+          <li class="way" data-reveal>
+            <span class="way-num" aria-hidden="true">01</span>
+            <div>
+              <strong>Open to everyone</strong>
+              <span>All are welcome, regardless of race, colour or religion.</span>
+            </div>
+          </li>
+          <li class="way" data-reveal style="--reveal-delay:80ms">
+            <span class="way-num" aria-hidden="true">02</span>
+            <div>
+              <strong>One page, nothing more</strong>
+              <span>A one-page application and agreement: the amount, the purpose, your repayment plan and your guarantor.</span>
+            </div>
+          </li>
+          <li class="way" data-reveal style="--reveal-delay:160ms">
+            <span class="way-num" aria-hidden="true">03</span>
+            <div>
+              <strong>Your plan, in your words</strong>
+              <span>A motivation letter or business proposal tells us why you need the loan.</span>
+            </div>
+          </li>
+          <li class="way" data-reveal style="--reveal-delay:240ms">
+            <span class="way-num" aria-hidden="true">04</span>
+            <div>
+              <strong>We get to know you</strong>
+              <span>A one-to-one Zoom interview, because every loan starts with a conversation.</span>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -244,6 +278,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=20261205o" defer></script>
+  <script src="assets/js/main.js?v=20261205t" defer></script>
 </body>
 </html>
