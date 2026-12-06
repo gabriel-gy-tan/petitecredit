@@ -1,7 +1,7 @@
 /* ==========================================================================
    Petite Credit — Design System
-   Direction: Editorial + warm organic ("coastal + warm")
-   Type: Fraunces (display) + DM Sans (body)
+   Direction: "Tree and coin" — leaf green, trunk brown, coin yellow
+   Type: Plus Jakarta Sans (one family). Colours: see the "Tree and coin" theme at the end
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -47,8 +47,8 @@
   --blend: 84px;
 
   /* Type */
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --text-xs: 0.8125rem;
   --text-sm: 0.9375rem;
@@ -1704,7 +1704,7 @@ p {
   margin: var(--space-4) 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: var(--space-3);
 }
 
@@ -4463,4 +4463,388 @@ p {
   .way {
     gap: var(--space-3);
   }
+}
+
+/* ==========================================================================
+   THEME — "Tree and coin"
+   Taken from the logo: leaf green (structure, buttons), trunk brown (small
+   accents and labels), coin yellow (highlights only), on a warm off-white.
+   One typeface (Plus Jakarta Sans). Flat surfaces; the only lighting left is
+   on the About vision/purpose panels, in their own colour family.
+   This layer sits last so it overrides the earlier, more colourful rules.
+   ========================================================================== */
+:root {
+  --leaf-900: #12331f;
+  --leaf-800: #174a2c;
+  --leaf-700: #1d5f37;
+  --leaf-600: #277444;
+  --leaf-500: #3b8b56;
+  --leaf-200: #c6e2cd;
+  --leaf-100: #e3f0e5;
+  --leaf-50: #f1f7f1;
+
+  --trunk-700: #7c3a2b;
+  --trunk-600: #974836;
+  --trunk-500: #b25e49;
+  --trunk-100: #f4e3dc;
+
+  --coin-700: #7a5d00;
+  --coin-400: #f2c81e;
+  --coin-200: #fae491;
+  --coin-100: #fdf4cc;
+
+  /* remap the original token names so every existing rule follows the theme */
+  --paper: #fbf9f4;
+  --paper-warm: #f5f0e5;
+  --ink: #18261d;
+  --ink-soft: #46554b;
+  --ink-muted: #687369;
+
+  --teal-800: var(--leaf-800);
+  --teal-700: var(--leaf-700);
+  --teal-600: var(--leaf-600);
+  --teal-500: var(--leaf-500);
+
+  --sky-300: var(--leaf-200);
+  --sky-200: var(--leaf-200);
+  --sky-100: var(--leaf-100);
+  --sky-50: var(--leaf-50);
+
+  --green-700: var(--leaf-700);
+  --green-600: var(--leaf-600);
+  --green-400: var(--leaf-500);
+  --aqua-400: var(--leaf-500);
+
+  --amber-600: var(--coin-700);
+  --amber-500: var(--coin-400);
+  --amber-100: var(--coin-100);
+  --sun-400: var(--coin-400);
+
+  --coral-400: var(--trunk-500);
+  --coral-500: var(--trunk-600);
+
+  --border: #e6e1d5;
+  --border-strong: #d2cbbb;
+
+  --c-loans: var(--leaf-600);
+  --c-edu: #d9ad0b;
+  --c-giving: var(--trunk-500);
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --shadow-sm: 0 1px 2px rgba(24, 38, 29, 0.06), 0 3px 8px rgba(24, 38, 29, 0.04);
+  --shadow-md: 0 10px 28px rgba(24, 38, 29, 0.08);
+  --shadow-lg: 0 24px 56px rgba(24, 38, 29, 0.13);
+}
+
+/* Type: one family, weight does the work. No italics, outlines or gradient text. */
+h1, h2, h3, h4,
+.section-title,
+.hero h1 {
+  letter-spacing: -0.02em;
+}
+
+.hero h1,
+.section-title,
+.page-hero h1 {
+  font-weight: 800;
+}
+
+em,
+.hero h1 em,
+.panel-quote,
+.quote-block p,
+.prose blockquote,
+.prose .pullquote,
+.team-quote,
+.journey-quote,
+.vp-statement em,
+.vp-mantra,
+.founder blockquote {
+  font-style: normal;
+}
+
+.eyebrow,
+.loan-tag,
+.story-meta,
+.team-role,
+.journey-badge,
+.info-item h3,
+.footer-col h2,
+.strip-tag,
+.vp-label {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  color: var(--trunk-600);
+  font-size: var(--text-sm);
+}
+
+.eyebrow::before,
+.vp-mantra::before,
+.vp-mantra::after {
+  background: var(--coin-400);
+}
+
+/* Header */
+.site-header {
+  background: rgba(251, 249, 244, 0.9);
+}
+
+/* Section backgrounds: flat, three quiet tones */
+.band-white { background: var(--paper); }
+.band-sky,
+.band-mint { background: var(--leaf-50); }
+.band-warm { background: var(--paper-warm); }
+
+.hero,
+.page-hero {
+  background: var(--leaf-50);
+}
+
+.hero-blob,
+.page-hero::after {
+  display: none;
+}
+
+.hero h1 em {
+  color: var(--leaf-900);
+  background: var(--coin-200);
+}
+
+.hero-photo--panel,
+.collage-photo--panel,
+.loan-media {
+  background: var(--leaf-100);
+}
+
+.impact {
+  background: var(--white);
+  border-block: 1px solid var(--border);
+}
+
+.cta-band {
+  background: var(--leaf-800);
+}
+
+.site-footer {
+  background: var(--leaf-900);
+}
+
+/* Buttons: solid green; the accent is reserved for highlights */
+.btn--primary {
+  --btn-bg: var(--leaf-700);
+  --btn-fg: var(--white);
+  box-shadow: 0 6px 16px rgba(23, 74, 44, 0.22);
+}
+
+.btn--primary:hover {
+  --btn-bg: var(--leaf-800);
+  box-shadow: 0 10px 22px rgba(23, 74, 44, 0.28);
+}
+
+.btn--teal {
+  --btn-bg: var(--leaf-800);
+  --btn-fg: var(--white);
+  box-shadow: none;
+}
+
+.btn--teal:hover {
+  --btn-bg: var(--leaf-900);
+  box-shadow: var(--shadow-md);
+}
+
+/* Cards and accents */
+.stat,
+.stat:nth-child(n) {
+  --stat-accent: var(--leaf-600);
+  --stat-tint: transparent;
+  background: var(--white);
+}
+
+.loan-tag {
+  background: var(--leaf-100);
+  color: var(--leaf-800);
+}
+
+.volunteer-panel {
+  background: var(--leaf-100);
+}
+
+.chapter::before {
+  background: var(--leaf-600);
+}
+
+.chapter--sky,
+.chapter--mint,
+.chapter--warm {
+  --chapter-accent: var(--leaf-600);
+  --chapter-badge: var(--leaf-700);
+  background: var(--white);
+}
+
+.chapter--warm {
+  --chapter-accent: var(--trunk-500);
+  --chapter-badge: var(--trunk-600);
+}
+
+.feature {
+  background: var(--leaf-50);
+}
+
+.prose .pullquote {
+  background: var(--coin-100);
+}
+
+.check-grid li::before {
+  background: var(--leaf-500);
+}
+
+.compare-card--good {
+  background: var(--leaf-50);
+  border-color: var(--leaf-200);
+}
+
+.compare-card--bad {
+  background: var(--trunk-100);
+  border-color: #e7c9bd;
+}
+
+.split-bar i.pigs { background: var(--leaf-600); }
+.split-bar i.store { background: var(--coin-400); }
+
+.gallery img {
+  background: var(--white);
+}
+
+/* Timeline */
+.journey-list::after {
+  background: var(--leaf-600);
+}
+
+.journey-item--milestone .journey-card {
+  background: var(--white);
+  border-color: var(--coin-400);
+}
+
+.journey-badge {
+  background: var(--coin-100);
+  color: var(--coin-700);
+}
+
+/* 404 */
+.notfound-code {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--leaf-700);
+}
+
+/* Homepage */
+.pillar--loans { --pillar-accent: var(--leaf-600); --pillar-tint: var(--leaf-100); --pillar-ink: var(--leaf-700); }
+.pillar--edu { --pillar-accent: var(--coin-400); --pillar-tint: var(--coin-100); --pillar-ink: var(--coin-700); }
+.pillar--care { --pillar-accent: var(--trunk-500); --pillar-tint: var(--trunk-100); --pillar-ink: var(--trunk-600); }
+
+.strip-item::before,
+.strip-item:last-child::before {
+  background: var(--coin-400);
+}
+
+.strip-item--key .strip-card {
+  background: var(--white);
+  border-color: var(--coin-400);
+}
+
+.strip-tag {
+  background: var(--leaf-100);
+  color: var(--leaf-800);
+}
+
+/* Map */
+.map-card {
+  background: var(--white);
+}
+
+.place-tag--loans { background: var(--leaf-100); color: var(--leaf-800); }
+.place-tag--edu { background: var(--coin-100); color: var(--coin-700); }
+.place-tag--giving { background: var(--trunk-100); color: var(--trunk-700); }
+
+/* About: vision & purpose keep their lit depth, in tree colours */
+.vp-panel--vision {
+  background:
+    radial-gradient(70% 70% at 100% 0%, rgba(91, 168, 111, 0.45), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(10, 32, 19, 0.45), transparent 60%),
+    linear-gradient(150deg, var(--leaf-800) 0%, var(--leaf-700) 60%, var(--leaf-600) 100%);
+}
+
+.vp-panel--purpose {
+  --vp-stroke: var(--trunk-700);
+  color: var(--trunk-700);
+  background:
+    radial-gradient(70% 70% at 100% 0%, rgba(242, 200, 30, 0.5), transparent 60%),
+    radial-gradient(60% 60% at 0% 100%, rgba(178, 94, 73, 0.16), transparent 60%),
+    linear-gradient(150deg, #fffaea 0%, var(--coin-100) 55%, #f8e7a6 100%);
+}
+
+.vp-panel--vision .vp-statement em { color: var(--coin-400); }
+.vp-panel--purpose .vp-statement em { color: var(--trunk-600); }
+.vp-panel--purpose .vp-label { color: var(--trunk-700); }
+.vp-uses svg { color: var(--trunk-600); }
+
+.vp-watermark {
+  display: none;
+}
+
+.promise:nth-child(1),
+.promise:nth-child(2) { --promise-accent: var(--leaf-600); --promise-ink: var(--leaf-700); }
+.promise:nth-child(3) { --promise-accent: var(--coin-400); --promise-ink: var(--coin-700); }
+.promise:nth-child(4) { --promise-accent: var(--trunk-500); --promise-ink: var(--trunk-600); }
+
+.way-num {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--trunk-500);
+}
+
+/* on the dark green bands the primary action switches to coin yellow */
+.cta-band .btn--primary {
+  --btn-bg: var(--coin-400);
+  --btn-fg: var(--leaf-900);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.cta-band .btn--primary:hover {
+  --btn-bg: #f7d64a;
+}
+
+/* Jakarta reads light at display sizes: give big statements and figures more weight */
+.vp-statement,
+.vp-mantra,
+.founder blockquote,
+.journey-card h4,
+.pillar h3,
+.strip-card h3 {
+  font-weight: 800;
+}
+
+.stat-value,
+.promise-figure,
+.fact strong,
+.pillar-figure strong,
+.strip-year,
+.journey-year,
+.way-num,
+.step-num,
+.notfound-code {
+  font-weight: 800;
+}
+
+/* keep the full stop tucked against the highlighted word */
+.hero h1 em {
+  padding: 0 0.08em 0 0.12em;
+  margin-right: 0.02em;
 }
