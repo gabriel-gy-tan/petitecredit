@@ -40,29 +40,6 @@
     });
   }
 
-  /* ---------------- Nav pill: switch the open label before leaving ----------------
-     Collapse the current page's label and open the clicked one, then follow
-     the link a moment later so the change is visible. */
-  var navList = document.querySelector(".nav-list");
-  if (navList && !prefersReduced) {
-    navList.addEventListener("click", function (e) {
-      var link = e.target.closest("a");
-      if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (link.getAttribute("aria-current") === "page") return;
-      e.preventDefault();
-      var current = navList.querySelector('a[aria-current="page"]');
-      if (current) current.classList.add("is-off");
-      link.classList.add("is-on");
-      window.setTimeout(function () { window.location.href = link.href; }, 220);
-    });
-    // coming back via the browser's back button restores the page from cache: reset the pill
-    window.addEventListener("pageshow", function () {
-      navList.querySelectorAll(".is-on, .is-off").forEach(function (a) {
-        a.classList.remove("is-on", "is-off");
-      });
-    });
-  }
-
   /* ---------------- Reveal on scroll ---------------- */
   var revealEls = document.querySelectorAll("[data-reveal]");
   if (revealEls.length) {
