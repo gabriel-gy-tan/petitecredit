@@ -4946,3 +4946,133 @@ em,
   padding: 0 0.08em 0 0.12em;
   margin-right: 0.02em;
 }
+
+/* --------------------------------------------------------------------------
+   Navbar: icon + label, with an underline that grows from the centre on
+   hover/focus and stays under the current page (plain-CSS take on the
+   shadcn "navigation menu with active item")
+   -------------------------------------------------------------------------- */
+.nav-list {
+  gap: var(--space-5);
+}
+
+.nav-list a,
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+  background: transparent;
+}
+
+.nav-list a {
+  position: relative;
+  gap: 8px;
+  padding: 0 2px;
+  border-radius: 0;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.nav-list a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--leaf-600);
+  transform: scaleX(0);
+  transition: transform var(--dur) var(--ease);
+}
+
+.nav-list a:hover,
+.nav-list a:focus-visible {
+  color: var(--leaf-700);
+}
+
+.nav-list a:hover::before,
+.nav-list a:focus-visible::before,
+.nav-list a[aria-current="page"]::before {
+  transform: scaleX(1);
+}
+
+.nav-list a[aria-current="page"] {
+  color: var(--leaf-800);
+}
+
+.nav-list a:focus-visible {
+  outline: 2px solid var(--leaf-600);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.nav-icon {
+  flex: none;
+  opacity: 0.85;
+}
+
+.nav-list a[aria-current="page"] .nav-icon,
+.nav-list a:hover .nav-icon {
+  opacity: 1;
+}
+
+/* mid-size screens: tighter spacing so seven icon links still fit */
+@media (max-width: 1180px) {
+  .nav-list {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 1024px) {
+  .nav-list {
+    gap: var(--space-3);
+  }
+
+  .nav-list a {
+    padding: 0 1px;
+    gap: 6px;
+  }
+
+  .nav-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* phone menu: a vertical list, underline sits under each item's content */
+@media (max-width: 860px) {
+  .nav-list {
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .nav-list a {
+    padding: 0 4px;
+    gap: 12px;
+  }
+
+  .nav-list a::before {
+    bottom: 8px;
+  }
+
+  .nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-list a::before {
+    transition: none;
+  }
+}
+
+.nav-list a {
+  white-space: nowrap;
+}
+
+/* small laptops / tablets in landscape: labels only, so the bar still fits */
+@media (min-width: 861px) and (max-width: 1000px) {
+  .nav-icon {
+    display: none;
+  }
+}
