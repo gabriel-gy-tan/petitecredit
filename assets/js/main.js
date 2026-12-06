@@ -65,6 +65,22 @@
     }
   }
 
+  /* ---------------- Hero collage: start the drop-in once it's visible ---------------- */
+  var collage = document.querySelector(".hero-collage");
+  if (collage) {
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      collage.classList.add("is-in");
+    } else {
+      var collageObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          collage.classList.add("is-in");
+          collageObserver.disconnect();
+        }
+      }, { threshold: 0.25 });
+      collageObserver.observe(collage);
+    }
+  }
+
   /* ---------------- Animated counters ---------------- */
   var counters = document.querySelectorAll("[data-count]");
   if (counters.length) {

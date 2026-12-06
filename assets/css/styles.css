@@ -5083,3 +5083,45 @@ em,
     display: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Homepage hero: the collage drops in on load, one piece after another —
+   coin panel, then the 2009 scholarship letter, then the two badges.
+   Each piece keeps its own tilt (--drop-rot). "backwards" fill means the
+   final transform is handed back afterwards, so the letter's hover still works.
+   -------------------------------------------------------------------------- */
+.hero-collage .collage-photo { --drop-rot: 2deg; animation: drop-in 700ms cubic-bezier(0.22, 1.2, 0.36, 1) 150ms backwards; }
+.hero-collage .collage-letter { --drop-rot: -6deg; animation: drop-in 700ms cubic-bezier(0.22, 1.2, 0.36, 1) 380ms backwards; }
+.hero-collage .hero-badge--top { --drop-rot: 0deg; animation: drop-in 600ms cubic-bezier(0.22, 1.2, 0.36, 1) 600ms backwards; }
+.hero-collage .hero-badge:not(.hero-badge--top) { --drop-rot: 0deg; animation: drop-in 600ms cubic-bezier(0.22, 1.2, 0.36, 1) 760ms backwards; }
+
+@keyframes drop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-56px) rotate(var(--drop-rot));
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(6px) rotate(var(--drop-rot));
+  }
+  80% {
+    transform: translateY(-2px) rotate(var(--drop-rot));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--drop-rot));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-collage .collage-photo,
+  .hero-collage .collage-letter,
+  .hero-collage .hero-badge {
+    animation: none;
+  }
+}
+
+/* hold the drop until the collage is on screen (on phones it starts below the fold) */
+.js .hero-collage:not(.is-in) > * {
+  animation-play-state: paused;
+}
