@@ -4670,8 +4670,28 @@ em,
 }
 
 .hero h1 em {
+  /* a marker stroke over the lower part of the word: it no longer climbs into
+     the line above (it was covering the "g" in "change"), and it sweeps in
+     left to right when the page loads */
   color: var(--leaf-900);
-  background: var(--coin-200);
+  border-radius: 0.12em;
+  background-color: transparent;
+  background-image: linear-gradient(var(--coin-200), var(--coin-200));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 58%;
+  animation: marker-sweep 900ms var(--ease) 450ms both;
+}
+
+@keyframes marker-sweep {
+  from { background-size: 0% 58%; }
+  to { background-size: 100% 58%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 em {
+    animation: none;
+  }
 }
 
 .hero-photo--panel,
