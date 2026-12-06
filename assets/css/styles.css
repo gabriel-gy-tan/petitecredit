@@ -5125,3 +5125,144 @@ em,
 .js .hero-collage:not(.is-in) > * {
   animation-play-state: paused;
 }
+
+/* ==========================================================================
+   Phone polish
+   ========================================================================== */
+
+/* Home appears in the phone menu only (on desktop the logo does the job) */
+.nav-item--home {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .nav-item--home {
+    display: list-item;
+  }
+
+  /* Julian's photo sits centred once the founder band stacks */
+  .founder-photo {
+    margin-inline: auto;
+    width: 100%;
+  }
+}
+
+/* Letter viewer: size the image to the space inside the padding, so it
+   can't spill to the right on narrow screens */
+.lightbox figure {
+  max-width: min(1000px, 100%);
+  min-width: 0;
+}
+
+.lightbox img {
+  max-width: 100%;
+}
+
+/* Quotes: more line height and a lighter weight so they read as sentences,
+   not a solid block */
+.quote-block p,
+.panel-quote,
+.team-quote,
+.journey-quote,
+.prose blockquote,
+.prose .pullquote {
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.quote-block p {
+  font-size: var(--text-lg);
+}
+
+@media (max-width: 640px) {
+  /* Plus Jakarta Sans runs large: step the type scale down on phones */
+  :root {
+    --text-base: 1rem;
+    --text-lg: 1.0625rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.45rem;
+  }
+
+  /* Articles: wider text column and comfortable reading size */
+  .chapter,
+  .feature {
+    padding: var(--space-4) 18px;
+    border-radius: var(--radius-xl);
+  }
+
+  .chapter-head h2 {
+    font-size: 1.3rem;
+  }
+
+  .chapter-num {
+    width: 34px;
+    height: 34px;
+  }
+
+  .prose {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .chapter--lead .prose > p:first-of-type {
+    font-size: 1.0625rem;
+  }
+
+  .prose .pullquote {
+    padding: var(--space-4) var(--space-4) var(--space-4) var(--space-6);
+    font-size: 1.1rem;
+  }
+
+  /* Quote cards */
+  .quote-block {
+    padding: var(--space-4) 20px;
+  }
+
+  .quote-block p,
+  .panel-quote {
+    font-size: 1.0625rem;
+  }
+
+  .panel-quote {
+    max-width: 28ch;
+  }
+
+  /* Fact cards: money figures fit inside the card */
+  .fact {
+    padding: 14px 10px;
+  }
+
+  .fact strong {
+    font-size: 1.35rem;
+    overflow-wrap: anywhere;
+  }
+
+  .fact span {
+    font-size: var(--text-xs);
+  }
+
+  /* Map: fit the whole world to the screen, centred, instead of swiping */
+  .map-card {
+    overflow: visible;
+    padding: 10px;
+  }
+
+  .map-canvas {
+    width: 100%;
+  }
+
+  .map-hint {
+    display: none;
+  }
+
+  .map-pin {
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+  }
+
+  .map-pin-label {
+    display: none;
+  }
+}
