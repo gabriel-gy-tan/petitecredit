@@ -578,9 +578,9 @@ p {
 
 .header-cta {
   margin-left: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  font-size: var(--text-sm);
+  min-height: 40px;
+  padding: 0 20px;
+  font-size: 0.875rem;
 }
 
 .nav-toggle {
@@ -4953,7 +4953,7 @@ em,
    shadcn "navigation menu with active item")
    -------------------------------------------------------------------------- */
 .nav-list {
-  gap: var(--space-5);
+  gap: 20px;
 }
 
 .nav-list a,
@@ -4964,10 +4964,12 @@ em,
 
 .nav-list a {
   position: relative;
-  gap: 8px;
+  gap: 6px;
+  min-height: 38px;
   padding: 0 2px;
   border-radius: 0;
   color: var(--ink-soft);
+  font-size: 0.875rem;
   font-weight: 600;
 }
 
@@ -4976,7 +4978,7 @@ em,
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 6px;
+  bottom: 5px;
   height: 2px;
   border-radius: 2px;
   background: var(--leaf-600);
@@ -5007,6 +5009,8 @@ em,
 
 .nav-icon {
   flex: none;
+  width: 16px;
+  height: 16px;
   opacity: 0.85;
 }
 
@@ -5018,23 +5022,24 @@ em,
 /* mid-size screens: tighter spacing so seven icon links still fit */
 @media (max-width: 1180px) {
   .nav-list {
-    gap: var(--space-4);
+    gap: 16px;
   }
 }
 
 @media (max-width: 1024px) {
   .nav-list {
-    gap: var(--space-3);
+    gap: 12px;
   }
 
   .nav-list a {
     padding: 0 1px;
-    gap: 6px;
+    gap: 5px;
+    font-size: 0.82rem;
   }
 
   .nav-icon {
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
   }
 }
 
@@ -5046,8 +5051,10 @@ em,
   }
 
   .nav-list a {
+    min-height: 44px;
     padding: 0 4px;
     gap: 12px;
+    font-size: 0.95rem;
   }
 
   .nav-list a::before {
@@ -5071,7 +5078,7 @@ em,
 }
 
 /* small laptops / tablets in landscape: labels only, so the bar still fits */
-@media (min-width: 861px) and (max-width: 1000px) {
+@media (min-width: 861px) and (max-width: 940px) {
   .nav-icon {
     display: none;
   }
