@@ -1,4 +1,4 @@
-/* Petite Credit — interactions */
+/* PetiteCredit — interactions */
 (function () {
   "use strict";
 
