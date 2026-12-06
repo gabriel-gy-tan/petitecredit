@@ -4676,16 +4676,16 @@ em,
   color: var(--leaf-900);
   border-radius: 0.12em;
   background-color: transparent;
-  background-image: linear-gradient(var(--coin-200), var(--coin-200));
+  background-image: linear-gradient(#f6d45a, #f6d45a);
   background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 58%;
+  background-position: 0 92%;
+  background-size: 100% 70%;
   animation: marker-sweep 900ms var(--ease) 450ms both;
 }
 
 @keyframes marker-sweep {
-  from { background-size: 0% 58%; }
-  to { background-size: 100% 58%; }
+  from { background-size: 0% 70%; }
+  to { background-size: 100% 70%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
