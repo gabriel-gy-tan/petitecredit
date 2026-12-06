@@ -4469,8 +4469,8 @@ p {
    THEME — "Tree and coin"
    Taken from the logo: leaf green (structure, buttons), trunk brown (small
    accents and labels), coin yellow (highlights only), on a warm off-white.
-   One typeface (Plus Jakarta Sans). Flat surfaces; the only lighting left is
-   on the About vision/purpose panels, in their own colour family.
+   One typeface (Plus Jakarta Sans). Section backgrounds keep vibrant
+   gradients, but only in these colours; cards, text and buttons stay flat.
    This layer sits last so it overrides the earlier, more colourful rules.
    ========================================================================== */
 :root {
@@ -4594,20 +4594,71 @@ em,
   background: rgba(251, 249, 244, 0.9);
 }
 
-/* Section backgrounds: flat, three quiet tones */
-.band-white { background: var(--paper); }
-.band-sky,
-.band-mint { background: var(--leaf-50); }
-.band-warm { background: var(--paper-warm); }
+/* Section backgrounds: vibrant gradients, kept to the tree's colours.
+   Each band fades to --paper at its edges so neighbours blend without seams. */
+:root {
+  --fade-paper: linear-gradient(180deg, var(--paper) 0, rgba(251, 249, 244, 0) var(--blend),
+    rgba(251, 249, 244, 0) calc(100% - var(--blend)), var(--paper) 100%);
+}
 
-.hero,
+.band-white {
+  background:
+    var(--fade-paper),
+    radial-gradient(72% 60% at 86% 34%, rgba(92, 184, 122, 0.34), transparent 66%),
+    radial-gradient(62% 58% at 8% 70%, rgba(242, 200, 30, 0.22), transparent 66%),
+    radial-gradient(42% 42% at 62% 102%, rgba(178, 94, 73, 0.1), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #eef6ee 100%);
+}
+
+.band-sky {
+  background:
+    var(--fade-paper),
+    radial-gradient(70% 62% at 100% 42%, rgba(59, 139, 86, 0.42), transparent 66%),
+    radial-gradient(62% 60% at 0% 62%, rgba(242, 200, 30, 0.3), transparent 66%),
+    radial-gradient(48% 46% at 52% 4%, rgba(92, 184, 122, 0.24), transparent 70%),
+    linear-gradient(160deg, #dbeedf 0%, #f5f7e3 100%);
+}
+
+.band-mint {
+  background:
+    var(--fade-paper),
+    radial-gradient(70% 62% at 94% 40%, rgba(92, 184, 122, 0.46), transparent 66%),
+    radial-gradient(64% 60% at 4% 66%, rgba(242, 200, 30, 0.24), transparent 66%),
+    radial-gradient(46% 46% at 44% 102%, rgba(59, 139, 86, 0.2), transparent 70%),
+    linear-gradient(160deg, #d5eddb 0%, #eef6e9 100%);
+}
+
+.band-warm {
+  background:
+    var(--fade-paper),
+    radial-gradient(70% 62% at 100% 38%, rgba(242, 200, 30, 0.48), transparent 66%),
+    radial-gradient(62% 58% at 0% 66%, rgba(178, 94, 73, 0.2), transparent 66%),
+    radial-gradient(50% 48% at 55% 102%, rgba(92, 184, 122, 0.2), transparent 70%),
+    linear-gradient(160deg, #fbefc6 0%, #f8eee4 56%, #ecf5ec 100%);
+}
+
+.hero {
+  background:
+    linear-gradient(180deg, rgba(251, 249, 244, 0) calc(100% - 170px), var(--paper) 100%),
+    radial-gradient(46% 66% at 88% -2%, rgba(92, 184, 122, 0.88), transparent 60%),
+    radial-gradient(40% 56% at 2% 98%, rgba(59, 139, 86, 0.48), transparent 62%),
+    radial-gradient(36% 50% at 74% 112%, rgba(242, 200, 30, 0.68), transparent 60%),
+    radial-gradient(32% 44% at 102% 76%, rgba(178, 94, 73, 0.18), transparent 60%),
+    linear-gradient(155deg, #e0f1e3 0%, #fbfaf2 44%, #fcf1c9 100%);
+}
+
 .page-hero {
-  background: var(--leaf-50);
+  background:
+    linear-gradient(180deg, rgba(251, 249, 244, 0) calc(100% - 150px), var(--paper) 100%),
+    radial-gradient(52% 88% at 92% 0%, rgba(92, 184, 122, 0.8), transparent 60%),
+    radial-gradient(42% 82% at -4% 104%, rgba(59, 139, 86, 0.3), transparent 60%),
+    radial-gradient(36% 72% at 70% 112%, rgba(242, 200, 30, 0.58), transparent 60%),
+    linear-gradient(155deg, #e3f2e6 0%, #fbfaf3 55%, #fcf2d2 100%);
 }
 
 .hero-blob,
 .page-hero::after {
-  display: none;
+  background: linear-gradient(135deg, #5cb87a, var(--leaf-500) 46%, var(--coin-400));
 }
 
 .hero h1 em {
@@ -4622,16 +4673,29 @@ em,
 }
 
 .impact {
-  background: var(--white);
-  border-block: 1px solid var(--border);
+  background:
+    var(--fade-paper),
+    radial-gradient(55% 130% at 100% 0%, rgba(242, 200, 30, 0.3), transparent 55%),
+    radial-gradient(50% 130% at 0% 100%, rgba(178, 94, 73, 0.12), transparent 55%),
+    radial-gradient(42% 90% at 52% 46%, rgba(92, 184, 122, 0.3), transparent 70%),
+    linear-gradient(160deg, #d9eedd, #eef7ea);
 }
 
 .cta-band {
-  background: var(--leaf-800);
+  background:
+    linear-gradient(180deg, rgba(23, 74, 44, 0) calc(100% - 90px), var(--leaf-800) 100%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1.6px, transparent 1.7px) 0 0 / 26px 26px,
+    radial-gradient(62% 130% at 100% 0%, rgba(92, 184, 122, 0.45), transparent 55%),
+    radial-gradient(56% 130% at 0% 100%, rgba(242, 200, 30, 0.2), transparent 55%),
+    linear-gradient(180deg, var(--paper) 0, #dcecd9 36px, rgba(23, 74, 44, 0) calc(var(--space-8) - 10px)),
+    var(--leaf-800);
 }
 
 .site-footer {
-  background: var(--leaf-900);
+  background:
+    radial-gradient(80% 140% at 8% 0%, rgba(92, 184, 122, 0.18), transparent 60%),
+    radial-gradient(70% 140% at 100% 0%, rgba(242, 200, 30, 0.08), transparent 60%),
+    var(--leaf-900);
 }
 
 /* Buttons: solid green; the accent is reserved for highlights */
@@ -4671,7 +4735,10 @@ em,
 }
 
 .volunteer-panel {
-  background: var(--leaf-100);
+  background:
+    radial-gradient(120% 120% at 86% 0%, rgba(92, 184, 122, 0.45), transparent 58%),
+    radial-gradient(100% 100% at 0% 100%, rgba(242, 200, 30, 0.3), transparent 60%),
+    linear-gradient(160deg, #e3f2e6, #fbf6e0);
 }
 
 .chapter::before {
@@ -4692,7 +4759,10 @@ em,
 }
 
 .feature {
-  background: var(--leaf-50);
+  background:
+    radial-gradient(120% 130% at 100% 0%, rgba(92, 184, 122, 0.22), transparent 60%),
+    radial-gradient(120% 130% at 0% 100%, rgba(242, 200, 30, 0.18), transparent 60%),
+    linear-gradient(150deg, #eef7ef, #fbf7e6);
 }
 
 .prose .pullquote {
