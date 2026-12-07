@@ -5436,3 +5436,116 @@ html.lenis body {
   }
 }
 
+
+/* --------------------------------------------------------------------------
+   Statement cards (About): a lit, layered card so the founding words stand
+   out — soft green/gold glow, a leaf→coin accent bar, a large faint
+   quotation mark and a small label. Wording inside is unchanged.
+   -------------------------------------------------------------------------- */
+.statement-card {
+  position: relative;
+  isolation: isolate;
+  max-width: 780px;
+  margin-top: var(--space-5);
+  padding: 26px 36px 30px 40px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(29, 95, 55, 0.14);
+  background:
+    radial-gradient(80% 130% at 100% 0%, rgba(242, 200, 30, 0.24), transparent 60%),
+    radial-gradient(70% 130% at 0% 100%, rgba(92, 184, 122, 0.26), transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(241, 247, 241, 0.92));
+  box-shadow: 0 18px 44px rgba(23, 74, 44, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* leaf→coin accent bar down the left edge */
+.statement-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: linear-gradient(180deg, var(--leaf-600), var(--coin-400));
+}
+
+/* large faint quotation mark in the corner */
+.statement-card::after {
+  content: "\201C";
+  position: absolute;
+  top: -0.18em;
+  right: 0.12em;
+  z-index: -1;
+  font-size: 9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--coin-400);
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.statement-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 5px 12px 5px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(29, 95, 55, 0.12);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--trunk-600);
+}
+
+/* the statement text inside the card: no separate bar, no extra margins */
+.statement-card .statement,
+.page-hero .statement-card p.statement {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* centred variant (guiding principles): accent bar runs along the top */
+.statement-card--center {
+  margin-inline: auto;
+  text-align: center;
+  padding: 30px 40px 32px;
+}
+
+.statement-card--center::before {
+  top: 0;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: 6px;
+  background: linear-gradient(90deg, var(--leaf-600), var(--coin-400), var(--leaf-600));
+}
+
+.statement-card--center::after {
+  right: auto;
+  left: 0.12em;
+}
+
+@media (max-width: 640px) {
+  .statement-card {
+    padding: 20px 20px 22px 26px;
+    border-radius: var(--radius-lg);
+  }
+
+  .statement-card--center {
+    padding: 24px 20px;
+  }
+
+  .statement-card::after {
+    font-size: 6rem;
+  }
+
+  .statement-label {
+    font-size: var(--text-xs);
+  }
+}
