@@ -5499,3 +5499,57 @@ html.lenis body {
     font-size: var(--text-xs);
   }
 }
+
+/* People cards: square photos (rounded corners) and slightly larger type */
+.team-member--person .team-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius-lg);
+  border: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.team-member--person .team-photo img {
+  object-position: center top;
+}
+
+.team-member--person h3 {
+  font-size: 1.75rem;
+}
+
+.team-member--person .team-role {
+  font-size: 0.95rem;
+  padding: 5px 14px;
+}
+
+.team-member--person .team-body p {
+  font-size: 1.125rem;
+}
+
+.team-member--person .team-quote {
+  font-size: 1.0625rem;
+}
+
+@media (max-width: 640px) {
+  .team-member--person .team-photo {
+    width: 88px;
+    height: 88px;
+  }
+
+  .team-member--person h3 {
+    font-size: 1.3rem;
+  }
+
+  .team-member--person .team-role {
+    font-size: var(--text-xs);
+    padding: 4px 10px;
+  }
+
+  .team-member--person .team-body p {
+    font-size: 1.0625rem;
+  }
+
+  .team-member--person .team-quote {
+    font-size: 1rem;
+  }
+}
