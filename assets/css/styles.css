@@ -5549,3 +5549,22 @@ html.lenis body {
     font-size: var(--text-xs);
   }
 }
+
+/* statement cards: square corners on the side with the colour bar, rounded elsewhere */
+.statement-card {
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+}
+
+.statement-card--center {
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+@media (max-width: 640px) {
+  .statement-card {
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+
+  .statement-card--center {
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  }
+}
