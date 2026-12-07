@@ -507,6 +507,21 @@
     }
   }
 
+  /* ---------------- Videos: swap the thumbnail for the player on press ---------------- */
+  document.querySelectorAll("[data-video]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var id = button.getAttribute("data-video");
+      var title = button.getAttribute("data-title") || "Video";
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+      frame.title = title;
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      frame.allowFullscreen = true;
+      button.replaceWith(frame);
+      frame.focus();
+    });
+  });
+
   /* ---------------- Footer year ---------------- */
   var yearEls = document.querySelectorAll("[data-year]");
   var year = new Date().getFullYear();
