@@ -463,14 +463,14 @@
     });
   }
 
-  /* ---------------- Homepage: stacked sections + Lenis smooth scroll ----------------
-     Each section is position: sticky. A section taller than the screen gets a
-     negative top, so you scroll through all of it before it sticks and the
-     next card slides over it. */
+  /* ---------------- Homepage: stacked cards + Lenis smooth scroll ----------------
+     The homepage is grouped into a few cards (.stack-card), each position:
+     sticky. A card taller than the screen gets a negative top, so you scroll
+     through all of it before it sticks and the next card slides over it. */
   var stack = document.querySelector("[data-stack]");
   if (stack) {
     var stackSections = Array.prototype.slice.call(stack.children).filter(function (el) {
-      return el.tagName === "SECTION";
+      return el.classList.contains("stack-card");
     });
     var siteHeader = document.querySelector("[data-header]");
 

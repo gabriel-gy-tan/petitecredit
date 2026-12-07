@@ -5292,22 +5292,26 @@ html.lenis body {
   overflow: hidden;
 }
 
-.stack > section {
+.stack > .stack-card {
   position: sticky;
   top: 0;
   isolation: isolate;
   overflow: hidden;
-  /* bands normally melt into each other; as cards they keep clear edges */
-  --fade-paper: linear-gradient(transparent, transparent);
+  background: var(--paper);
 }
 
-.stack > section + section {
+.stack > .stack-card + .stack-card {
   border-radius: 28px 28px 0 0;
   box-shadow: 0 -14px 34px rgba(24, 38, 29, 0.12);
 }
 
-/* faint grid texture, strongest at the top of each card and fading out */
-.stack > section::before {
+/* the first section of each card carries the faint grid texture at its top */
+.stack-card > section:first-child {
+  position: relative;
+  isolation: isolate;
+}
+
+.stack-card > section:first-child::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -5321,15 +5325,20 @@ html.lenis body {
   mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
 }
 
+/* cards start with a clean edge instead of fading in from the page colour */
+.stack > .stack-card + .stack-card > section:first-child {
+  --fade-paper: linear-gradient(180deg, rgba(251, 249, 244, 0) 0, rgba(251, 249, 244, 0) calc(100% - var(--blend)), var(--paper) 100%);
+}
+
 /* on the dark green call-to-action card the grid is light */
-.stack > .cta-band::before {
+.stack-card > .cta-band::before {
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
 }
 
 /* the CTA band normally fades in from the page colour; as a card it starts green */
-.stack > .cta-band {
+.stack-card > .cta-band {
   background:
     radial-gradient(rgba(255, 255, 255, 0.08) 1.6px, transparent 1.7px) 0 0 / 26px 26px,
     radial-gradient(62% 130% at 100% 0%, rgba(92, 184, 122, 0.45), transparent 55%),
@@ -5337,25 +5346,23 @@ html.lenis body {
     var(--leaf-800);
 }
 
-/* the hero already has a soft blob in its corner that sits outside the
-   section; keep it, the section clips it */
-.stack > .hero {
-  border-radius: 0;
+.stack > .stack-card:last-child {
+  background: var(--leaf-800);
 }
 
 @media (max-width: 640px) {
-  .stack > section + section {
+  .stack > .stack-card + .stack-card {
     border-radius: 22px 22px 0 0;
   }
 
-  .stack > section::before {
+  .stack-card > section:first-child::before {
     background-size: 40px 40px;
   }
 }
 
 /* No sticky stacking for people who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .stack > section {
+  .stack > .stack-card {
     position: relative;
     top: auto !important;
   }
