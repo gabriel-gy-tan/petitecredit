@@ -5367,3 +5367,135 @@ html.lenis body {
     top: auto !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   About: make the founding statements and team bios stand out
+   (wording unchanged — only presentation)
+   -------------------------------------------------------------------------- */
+.page-hero p.statement,
+.section-lede.statement {
+  max-width: 44ch;
+  font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--leaf-900);
+}
+
+/* the vision statement gets a coin-yellow bar down its left edge */
+.page-hero p.statement {
+  margin-top: var(--space-4);
+  padding-left: 20px;
+  border-left: 4px solid var(--coin-400);
+}
+
+.statement--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* team bios: darker, a touch larger and heavier, roomier lines, and a
+   comfortable line length */
+.team-member p {
+  max-width: 68ch;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.75;
+}
+
+.team-member p + p {
+  margin-top: var(--space-3);
+}
+
+.team-quote {
+  color: var(--leaf-800);
+  font-weight: 500;
+  font-size: var(--text-base);
+}
+
+.team-role {
+  font-size: var(--text-sm);
+  background: var(--leaf-100);
+  color: var(--leaf-800);
+}
+
+@media (max-width: 640px) {
+  .page-hero p.statement,
+  .section-lede.statement {
+    font-size: 1.15rem;
+  }
+
+  .page-hero p.statement {
+    padding-left: 14px;
+  }
+
+  .team-member p {
+    font-size: 1rem;
+  }
+}
+
+/* People cards (About): photo + name in a header row, bio full width below,
+   so there's no empty column under the photo and the small source photos
+   stay sharp */
+.team-member--person {
+  display: block;
+  padding: var(--space-5) var(--space-6);
+}
+
+.team-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: var(--space-4);
+}
+
+.team-member--person .team-photo {
+  flex: none;
+  width: 100px;
+  height: 100px;
+  max-width: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--leaf-200), var(--shadow-sm);
+}
+
+.team-member--person .team-photo img {
+  object-position: center 20%;
+}
+
+.team-member--person h3 {
+  margin-bottom: 6px;
+}
+
+.team-member--person .team-role {
+  margin-bottom: 0;
+}
+
+.team-body .team-quote {
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .team-member--person {
+    padding: var(--space-4) 18px;
+  }
+
+  .team-head {
+    gap: 14px;
+  }
+
+  .team-member--person .team-photo {
+    width: 76px;
+    height: 76px;
+  }
+
+  .team-member--person h3 {
+    font-size: 1.2rem;
+  }
+
+  .team-member--person .team-role {
+    font-size: var(--text-xs);
+  }
+}
