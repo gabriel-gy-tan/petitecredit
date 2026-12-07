@@ -195,6 +195,7 @@
       show(group.indexOf(link));
       box.classList.add("is-open");
       document.body.style.overflow = "hidden";
+      if (window.petiteLenis) window.petiteLenis.stop();
       closeBtn.focus();
     };
 
@@ -202,6 +203,7 @@
       box.classList.remove("is-open");
       boxImg.src = "";
       document.body.style.overflow = "";
+      if (window.petiteLenis) window.petiteLenis.start();
       if (lastFocus) lastFocus.focus();
     };
 
@@ -459,6 +461,50 @@
         setActive(null);
       });
     });
+  }
+
+  /* ---------------- Homepage: stacked sections + Lenis smooth scroll ----------------
+     Each section is position: sticky. A section taller than the screen gets a
+     negative top, so you scroll through all of it before it sticks and the
+     next card slides over it. */
+  var stack = document.querySelector("[data-stack]");
+  if (stack) {
+    var stackSections = Array.prototype.slice.call(stack.children).filter(function (el) {
+      return el.tagName === "SECTION";
+    });
+    var siteHeader = document.querySelector("[data-header]");
+
+    var layoutStack = function () {
+      var headerH = siteHeader ? siteHeader.offsetHeight : 0;
+      var room = window.innerHeight - headerH;
+      stackSections.forEach(function (section) {
+        var h = section.offsetHeight;
+        section.style.top = (h > room ? window.innerHeight - h : headerH) + "px";
+      });
+    };
+
+    layoutStack();
+    window.addEventListener("resize", layoutStack);
+    window.addEventListener("load", layoutStack);
+    if ("ResizeObserver" in window) {
+      var stackObserver = new ResizeObserver(layoutStack);
+      stackSections.forEach(function (section) { stackObserver.observe(section); });
+    }
+
+    // smooth scrolling (skipped for reduced motion; Lenis leaves touch scrolling native)
+    if (window.Lenis && !prefersReduced) {
+      var lenis = new window.Lenis({
+        lerp: 0.1,
+        smoothWheel: true,
+        anchors: { offset: -((siteHeader ? siteHeader.offsetHeight : 0) + 16) }
+      });
+      window.petiteLenis = lenis;
+      var raf = function (time) {
+        lenis.raf(time);
+        window.requestAnimationFrame(raf);
+      };
+      window.requestAnimationFrame(raf);
+    }
   }
 
   /* ---------------- Footer year ---------------- */

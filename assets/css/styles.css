@@ -5266,3 +5266,97 @@ em,
     display: none;
   }
 }
+
+/* ==========================================================================
+   Homepage: stacked sections + smooth scroll (plain take on the Lenis
+   "smooth scroll" component). Each section sticks while the next one slides
+   up over it like a card. JS sets each section's sticky `top` so tall
+   sections scroll fully before they stick (see main.js).
+   ========================================================================== */
+
+/* Lenis' recommended base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.stack > section {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: hidden;
+  /* bands normally melt into each other; as cards they keep clear edges */
+  --fade-paper: linear-gradient(transparent, transparent);
+}
+
+.stack > section + section {
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -14px 34px rgba(24, 38, 29, 0.12);
+}
+
+/* faint grid texture, strongest at the top of each card and fading out */
+.stack > section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(29, 95, 55, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 95, 55, 0.08) 1px, transparent 1px);
+  background-size: 54px 54px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 70%, transparent 100%);
+}
+
+/* on the dark green call-to-action card the grid is light */
+.stack > .cta-band::before {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+}
+
+/* the CTA band normally fades in from the page colour; as a card it starts green */
+.stack > .cta-band {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.08) 1.6px, transparent 1.7px) 0 0 / 26px 26px,
+    radial-gradient(62% 130% at 100% 0%, rgba(92, 184, 122, 0.45), transparent 55%),
+    radial-gradient(56% 130% at 0% 100%, rgba(242, 200, 30, 0.2), transparent 55%),
+    var(--leaf-800);
+}
+
+/* the hero already has a soft blob in its corner that sits outside the
+   section; keep it, the section clips it */
+.stack > .hero {
+  border-radius: 0;
+}
+
+@media (max-width: 640px) {
+  .stack > section + section {
+    border-radius: 22px 22px 0 0;
+  }
+
+  .stack > section::before {
+    background-size: 40px 40px;
+  }
+}
+
+/* No sticky stacking for people who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .stack > section {
+    position: relative;
+    top: auto !important;
+  }
+}
